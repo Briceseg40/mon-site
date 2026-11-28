@@ -9,11 +9,13 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
 const description =
-  "Je m'appelle Brice, j'ai 25 ans et je fais des sites et des applications web sur mesure depuis Anglet.";
+  "Développeur web à Anglet, je crée des sites internet et des applications sur mesure pour les artisans et les indépendants du Pays basque. Devis gratuit.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: `${siteConfig.brand.name} · ${siteConfig.brand.tagline} · Sites et applications sur mesure`, template: `%s · ${siteConfig.brand.name}` },
+  title: { default: `${siteConfig.brand.name} · Création de sites internet à Anglet, Bayonne et Biarritz`, template: `%s · ${siteConfig.brand.name}` },
+  keywords: ["création site internet Anglet", "développeur web Anglet", "création site internet Bayonne", "création site internet Biarritz", "site vitrine Pays basque", "développeur freelance Pays basque"],
+  formatDetection: { telephone: false },
   description,
   applicationName: siteConfig.brand.name,
   authors: [{ name: `${siteConfig.person.firstName} ${siteConfig.person.lastName}` }],
@@ -25,6 +27,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#f6f5f1", colorScheme: "light" };
 
+const sameAs = Object.values(siteConfig.socials).filter(Boolean);
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -32,9 +36,22 @@ const jsonLd = {
   slogan: siteConfig.brand.tagline,
   description,
   url: siteConfig.url,
-  areaServed: "France",
-  address: { "@type": "PostalAddress", addressLocality: "Anglet", postalCode: "64600", addressCountry: "FR" },
-  founder: { "@type": "Person", name: `${siteConfig.person.firstName} ${siteConfig.person.lastName}` },
+  areaServed: [
+    { "@type": "City", name: "Anglet" },
+    { "@type": "City", name: "Bayonne" },
+    { "@type": "City", name: "Biarritz" },
+    { "@type": "AdministrativeArea", name: "Pays basque" },
+  ],
+  address: { "@type": "PostalAddress", addressLocality: "Anglet", postalCode: "64600", addressRegion: "Nouvelle-Aquitaine", addressCountry: "FR" },
+  knowsAbout: ["Création de site internet", "Site vitrine", "Application web", "Référencement local", "Next.js", "React", "TypeScript", "PHP"],
+  founder: {
+    "@type": "Person",
+    name: `${siteConfig.person.firstName} ${siteConfig.person.lastName}`,
+    jobTitle: "Développeur web",
+    alumniOf: { "@type": "CollegeOrUniversity", name: siteConfig.person.school },
+    ...(sameAs.length ? { sameAs } : {}),
+  },
+  ...(sameAs.length ? { sameAs } : {}),
   ...(siteConfig.email ? { email: siteConfig.email } : {}),
 };
 
@@ -43,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr">
       <head>
         <noscript>
-          <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
         </noscript>
       </head>
       <body className="grain">

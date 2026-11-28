@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { nav, projectCta, siteConfig } from "@/config/site";
 import { Logo } from "@/components/ui/Logo";
+import { cities } from "@/content/cities";
 
 export function Footer() {
   const socials = Object.entries(siteConfig.socials).filter(([, url]) => url);
@@ -40,6 +41,12 @@ export function Footer() {
           <ul className="space-y-3 text-[15px]">
             <li><Link className="text-mute transition-colors hover:text-fg" href="/mentions-legales">Mentions légales</Link></li>
             <li><Link className="text-mute transition-colors hover:text-fg" href="/confidentialite">Politique de confidentialité</Link></li>
+          </ul>
+          <p className="eyebrow mb-5 mt-10">Où je travaille</p>
+          <ul className="space-y-3 text-[15px]">
+            {cities.map((c) => (
+              <li key={c.slug}><Link className="text-mute transition-colors hover:text-fg" href={`/creation-site-internet/${c.slug}`}>Site internet à {c.name}</Link></li>
+            ))}
           </ul>
         </div>
       </div>

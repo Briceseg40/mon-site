@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { nav, projectCta } from "@/config/site";
 import { Logo } from "@/components/ui/Logo";
 import { Arrow } from "@/components/ui/Button";
@@ -56,12 +55,9 @@ export function Header() {
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={`relative rounded-full px-4 py-2 text-[14px] transition-colors duration-200 hover:text-fg ${
-                  isActive(item.href) ? "text-fg" : "text-mute"
+                  isActive(item.href) ? "bg-fg/[0.06] text-fg" : "text-mute"
                 }`}
               >
-                {isActive(item.href) && (
-                  <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-fg/[0.06]" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />
-                )}
                 {item.label}
               </Link>
             ))}
@@ -92,33 +88,23 @@ export function Header() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="menu-mobile"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 top-[84px] z-40 bg-canvas/95 backdrop-blur-xl md:hidden"
-          >
-            <nav aria-label="Navigation mobile" className="container-x flex h-full flex-col pb-10 pt-8">
-              {[{ href: "/", label: "Accueil" }, ...nav].map((item, i) => (
-                <motion.div key={item.href} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i, duration: 0.4 }}>
-                  <Link href={item.href} className="flex items-baseline justify-between border-b border-line py-5 text-4xl font-[450] tracking-[-0.04em]">
-                    {item.label}
-                    <span className="font-mono text-xs text-mute">0{i + 1}</span>
-                  </Link>
-                </motion.div>
-              ))}
-              <Link href={projectCta.href} className="mt-auto flex items-center justify-center gap-2 rounded-full bg-fg py-4 text-[16px] font-medium text-canvas">
-                {projectCta.label}
-                <Arrow />
-              </Link>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open && (
+        <div id="menu-mobile" className="fade-in fixed inset-0 top-[84px] z-40 bg-canvas/95 backdrop-blur-xl md:hidden">
+          <nav aria-label="Navigation mobile" className="container-x flex h-full flex-col pb-10 pt-8">
+            {[{ href: "/", label: "Accueil" }, ...nav].map((item, i) => (
+              <div key={item.href} className="rise" style={{ animationDelay: `${0.04 * i}s` }}>
+                <Link href={item.href} className="flex items-baseline justify-between border-b border-line py-5 text-4xl font-[450] tracking-[-0.04em]">
+                  {item.label}
+                </Link>
+              </div>
+            ))}
+            <Link href={projectCta.href} className="mt-auto flex items-center justify-center gap-2 rounded-full bg-fg py-4 text-[16px] font-medium text-canvas">
+              {projectCta.label}
+              <Arrow />
+            </Link>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

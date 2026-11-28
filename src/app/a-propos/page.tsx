@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CtaBanner } from "@/components/layout/CtaBanner";
-import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 
@@ -12,8 +11,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/a-propos" },
 };
 
+const tools = ["Next.js", "React", "TypeScript", "Tailwind CSS", "PHP", "MySQL", "Figma", "WordPress", "Shopify", "Git"];
+
 export default function AboutPage() {
   const { person } = siteConfig;
+  const facts: [string, string][] = [
+    ["Basé à", siteConfig.location],
+    ["Études", `${person.studies}, ${person.school}`],
+    ["Projets", "Deux vrais, deux démos"],
+  ];
   return (
     <>
       <PageHeader
@@ -23,10 +29,20 @@ export default function AboutPage() {
       />
 
       <section className="container-x grid gap-14 md:grid-cols-12">
-        <Reveal className="md:col-span-5">
-          <div className="md:sticky md:top-28"><PhotoSlot /></div>
+        <Reveal className="md:col-span-4">
+          <dl className="space-y-6 border-t border-line pt-6 md:sticky md:top-28">
+            {facts.map(([k, v]) => (
+              <div key={k}><dt className="eyebrow">{k}</dt><dd className="mt-1.5 text-[16px]">{v}</dd></div>
+            ))}
+            <div>
+              <dt className="eyebrow">Ce que j&apos;utilise</dt>
+              <dd className="mt-3 flex flex-wrap gap-2">
+                {tools.map((t) => <span key={t} className="rounded-full border border-line-strong px-3 py-1 text-[13px]">{t}</span>)}
+              </dd>
+            </div>
+          </dl>
         </Reveal>
-        <Reveal delay={0.1} className="space-y-7 text-[18px] leading-relaxed text-fg/85 md:col-span-6 md:col-start-7">
+        <Reveal delay={0.1} className="space-y-7 text-[18px] leading-relaxed text-fg/85 md:col-span-7 md:col-start-6">
           <p>
             Je suis en troisième année de BUT Informatique à l&apos;{person.school}. Le code, je l&apos;ai appris en cours, mais aussi sur
             OpenClassrooms et en me cassant les dents sur des sites WordPress et Shopify.

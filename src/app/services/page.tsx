@@ -6,9 +6,11 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Faq } from "@/components/ui/Faq";
+import { faq } from "@/content/faq";
+import { JsonLd, faqPage } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Création de site internet et application web",
   description: "Sites vitrines, refontes, applications web et maquettes. Je travaille depuis Anglet, et à distance.",
   alternates: { canonical: "/services" },
 };
@@ -16,6 +18,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={faqPage(faq)} />
       <PageHeader
         eyebrow="Services"
         title={<>Ce que <em>je sais faire</em>.</>}

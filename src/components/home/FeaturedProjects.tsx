@@ -13,7 +13,7 @@ export function FeaturedProjects() {
         eyebrow="Réalisations"
         title={<span id="realisations">Ce que j&apos;ai <em>déjà fait</em>.</span>}
         intro="Deux vrais projets dont je suis assez fier, le site d'une asso landaise et un agenda monté avec ma promo. Et deux démos, pour montrer ce que je ferais pour un plombier ou une école de surf."
-        aside={<ButtonLink href="/realisations" variant="ghost" arrow>Voir le détail</ButtonLink>}
+        aside={<ButtonLink href="/realisations" variant="ghost" arrow>Toutes les réalisations</ButtonLink>}
       />
       <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
         {list.map((p, i) => (

@@ -3,7 +3,7 @@ export const method = [
     step: "01",
     title: "On en parle",
     text: "Vous me racontez votre projet comme vous le raconteriez à un ami. Moi, je pose plein de questions.",
-    duration: "Un appel ou un café",
+    duration: "Par écrit, à votre rythme",
   },
   {
     step: "02",

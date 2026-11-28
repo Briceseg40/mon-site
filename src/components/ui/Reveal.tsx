@@ -1,21 +1,33 @@
 "use client";
 
-import { motion, useReducedMotion, type HTMLMotionProps } from "motion/react";
+import { useEffect, useRef, useState, type HTMLAttributes } from "react";
 
-type Props = HTMLMotionProps<"div"> & { delay?: number; y?: number };
+type Props = HTMLAttributes<HTMLDivElement> & { delay?: number };
 
-/** Apparition douce au défilement. Désactivée si l'utilisateur préfère moins d'animations. */
-export function Reveal({ delay = 0, y = 16, children, ...rest }: Props) {
-  const reduce = useReducedMotion();
+/** Apparition douce au défilement, en CSS. Rien ne bouge si l'utilisateur préfère moins d'animations. */
+export function Reveal({ delay = 0, className = "", style, children, ...rest }: Props) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -60px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <motion.div
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
-      {...rest}
-    >
+    <div ref={ref} className={`reveal ${shown ? "is-in" : ""} ${className}`} style={{ ...style, transitionDelay: `${delay}s` }} {...rest}>
       {children}
-    </motion.div>
+    </div>
   );
 }

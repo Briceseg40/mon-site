@@ -8,6 +8,7 @@ import { PlaceholderBadge } from "@/components/projects/PlaceholderBadge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaBanner } from "@/components/layout/CtaBanner";
+import { JsonLd, breadcrumb } from "@/lib/jsonld";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -43,6 +44,7 @@ export default async function ProjectPage({ params }: Params) {
 
   return (
     <>
+      <JsonLd data={breadcrumb([{ name: "Réalisations", path: "/realisations" }, { name: project.name, path: `/realisations/${project.slug}` }])} />
       <section className="container-x pt-36 md:pt-44">
         <Reveal>
           <Link href="/realisations" className="eyebrow inline-flex items-center gap-2 transition-colors hover:text-fg">
