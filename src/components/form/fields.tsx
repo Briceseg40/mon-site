@@ -23,7 +23,7 @@ export function Pill({ selected, onClick, children, role = "radio" }: { selected
       role={role}
       aria-checked={selected}
       onClick={onClick}
-      className={`rounded-full border px-4 py-2.5 text-[14px] transition-all duration-200 active:scale-[0.97] ${
+      className={`rounded-md border px-4 py-2.5 text-[14px] transition-all duration-200 active:scale-[0.97] ${
         selected ? "border-accent bg-accent-soft text-fg" : "border-line-strong text-mute hover:border-fg/40 hover:text-fg"
       }`}
     >

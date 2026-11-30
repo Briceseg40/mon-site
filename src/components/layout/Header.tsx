@@ -40,65 +40,56 @@ export function Header() {
       <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-canvas">
         Aller au contenu
       </a>
-      <div className="container-x pt-3 sm:pt-4">
-        <div
-          className={`flex h-[60px] items-center justify-between rounded-full pl-3 pr-2 transition-all duration-500 ease-[var(--ease-out-expo)] sm:pl-4 ${
-            scrolled || open ? "glass" : "border border-transparent"
-          }`}
-        >
+      <div className={`border-b transition-colors duration-300 ${scrolled || open ? "border-line-strong bg-canvas/95 backdrop-blur" : "border-transparent"}`}>
+        <div className="container-x flex h-16 items-center justify-between">
           <Logo />
 
-          <nav aria-label="Navigation principale" className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Navigation principale" className="hidden items-center gap-7 md:flex">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`relative rounded-full px-4 py-2 text-[14px] transition-colors duration-200 hover:text-fg ${
-                  isActive(item.href) ? "bg-fg/[0.06] text-fg" : "text-mute"
+                className={`text-[15px] underline-offset-[6px] transition-colors hover:text-fg ${
+                  isActive(item.href) ? "text-fg underline decoration-accent decoration-2" : "text-mute"
                 }`}
               >
                 {item.label}
               </Link>
             ))}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <Link
-              href={projectCta.href}
-              className="group hidden items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-[14px] font-medium text-canvas transition-all duration-300 hover:bg-accent hover:text-fg sm:inline-flex"
-            >
+            <Link href={projectCta.href} className="group inline-flex items-center gap-2 rounded-md bg-fg px-4 py-2 text-[14px] font-medium text-canvas transition-colors hover:bg-accent hover:text-fg">
               {projectCta.label}
               <Arrow />
             </Link>
-            <button
-              type="button"
-              className="grid size-11 place-items-center rounded-full border border-line-strong bg-surface/70 md:hidden"
-              aria-expanded={open}
-              aria-controls="menu-mobile"
-              aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-              onClick={() => setOpen((o) => !o)}
-            >
-              <span className="relative block h-3 w-4" aria-hidden>
-                <span className={`absolute left-0 top-0 h-px w-4 bg-fg transition-transform duration-300 ${open ? "translate-y-1.5 rotate-45" : ""}`} />
-                <span className={`absolute bottom-0 left-0 h-px w-4 bg-fg transition-transform duration-300 ${open ? "-translate-y-1.5 -rotate-45" : ""}`} />
-              </span>
-            </button>
-          </div>
+          </nav>
+
+          <button
+            type="button"
+            className="grid size-11 place-items-center rounded-md border border-line-strong md:hidden"
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <span className="relative block h-3 w-4" aria-hidden>
+              <span className={`absolute left-0 top-0 h-px w-4 bg-fg transition-transform duration-300 ${open ? "translate-y-1.5 rotate-45" : ""}`} />
+              <span className={`absolute bottom-0 left-0 h-px w-4 bg-fg transition-transform duration-300 ${open ? "-translate-y-1.5 -rotate-45" : ""}`} />
+            </span>
+          </button>
         </div>
       </div>
 
       {open && (
-        <div id="menu-mobile" className="fade-in fixed inset-0 top-[84px] z-40 bg-canvas/95 backdrop-blur-xl md:hidden">
+        <div id="menu-mobile" className="fade-in fixed inset-0 top-16 z-40 bg-canvas md:hidden">
           <nav aria-label="Navigation mobile" className="container-x flex h-full flex-col pb-10 pt-8">
             {[{ href: "/", label: "Accueil" }, ...nav].map((item, i) => (
               <div key={item.href} className="rise" style={{ animationDelay: `${0.04 * i}s` }}>
-                <Link href={item.href} className="flex items-baseline justify-between border-b border-line py-5 text-4xl font-[450] tracking-[-0.04em]">
+                <Link href={item.href} className="flex items-baseline justify-between border-b border-line-strong py-5 text-4xl font-semibold tracking-[-0.035em]">
                   {item.label}
                 </Link>
               </div>
             ))}
-            <Link href={projectCta.href} className="mt-auto flex items-center justify-center gap-2 rounded-full bg-fg py-4 text-[16px] font-medium text-canvas">
+            <Link href={projectCta.href} className="mt-auto flex items-center justify-center gap-2 rounded-md bg-fg py-4 text-[16px] font-medium text-canvas">
               {projectCta.label}
               <Arrow />
             </Link>

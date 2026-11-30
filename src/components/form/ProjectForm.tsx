@@ -208,7 +208,7 @@ export function ProjectForm() {
                   >
                     <span className={`h-1 w-full rounded-full transition-colors duration-500 lg:hidden ${done || current ? "bg-accent" : "bg-line-strong"}`} aria-hidden />
                     <span
-                      className={`hidden size-9 shrink-0 place-items-center rounded-full border font-mono text-[12px] transition-all duration-300 lg:grid ${
+                      className={`hidden size-9 shrink-0 place-items-center rounded-md border text-[13px] transition-all duration-300 lg:grid ${
                         current ? "border-accent bg-accent text-canvas" : done ? "border-accent/60 text-accent" : "border-line-strong text-mute"
                       }`}
                     >
@@ -221,7 +221,7 @@ export function ProjectForm() {
               );
             })}
           </ol>
-          <p className="mt-4 font-mono text-[12px] text-mute lg:hidden">Étape {step + 1} sur {steps.length} · {steps[step].label}</p>
+          <p className="mt-4 text-[13px] text-mute lg:hidden">Étape {step + 1} sur {steps.length} · {steps[step].label}</p>
 
           <div className="card mt-10 hidden p-6 lg:block">
             <p className="eyebrow mb-4">Et ensuite ?</p>
@@ -245,7 +245,7 @@ export function ProjectForm() {
             <input id="website" name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
           </div>
 
-          <p className="font-mono text-[12px] text-accent">{String(step + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}</p>
+          <p className="text-[13px] font-semibold text-accent">{String(step + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}</p>
           <h2 ref={headingRef} tabIndex={-1} className="display mt-3 text-[clamp(2rem,4.5vw,3.2rem)] focus:outline-none">
             {steps[step].title}
           </h2>
@@ -277,7 +277,7 @@ export function ProjectForm() {
                             set("projectType", t.id);
                           }}
                           onDoubleClick={() => { set("projectType", t.id); goTo(1); }}
-                          className={`group relative rounded-2xl border p-5 text-left transition-all duration-300 active:scale-[0.99] ${
+                          className={`group relative rounded-[var(--radius-card)] border p-5 text-left transition-all duration-300 active:scale-[0.99] ${
                             selected ? "border-accent bg-accent-soft" : "border-line-strong hover:border-fg/40 hover:bg-fg/[0.02]"
                           } ${i === projectTypes.length - 1 && projectTypes.length % 2 === 1 ? "sm:col-span-2" : ""}`}
                         >
@@ -315,7 +315,7 @@ export function ProjectForm() {
                     <p className="mb-3 text-[14px] text-mute">Besoin d&apos;un point de départ ? Cliquez pour ajouter.</p>
                     <div className="flex flex-wrap gap-2">
                       {ideaExamples.map((ex) => (
-                        <button key={ex} type="button" onClick={() => appendExample(ex)} className="rounded-full border border-dashed border-line-strong px-4 py-2 text-[14px] text-mute transition-colors hover:border-accent hover:text-fg">
+                        <button key={ex} type="button" onClick={() => appendExample(ex)} className="rounded-md border border-dashed border-line-strong px-4 py-2 text-[14px] text-mute transition-colors hover:border-accent hover:text-fg">
                           + {ex}
                         </button>
                       ))}
@@ -390,7 +390,7 @@ export function ProjectForm() {
               {step === 4 && (
                 <div className="space-y-8">
                   <Recap draft={draft} onEdit={goTo} />
-                  <label className={`flex cursor-pointer gap-4 rounded-2xl border p-5 transition-colors ${err("consent") ? "border-accent" : "border-line-strong hover:border-fg/40"}`}>
+                  <label className={`flex cursor-pointer gap-4 rounded-[var(--radius-card)] border p-5 transition-colors ${err("consent") ? "border-accent" : "border-line-strong hover:border-fg/40"}`}>
                     <input
                       id="f-consent"
                       type="checkbox"
@@ -408,7 +408,7 @@ export function ProjectForm() {
                   </label>
                   {err("consent") && <p id="f-consent-error" role="alert" className="-mt-5 text-[13px] text-danger">{err("consent")}</p>}
                   {serverError && (
-                    <div role="alert" className="rounded-2xl border border-accent/50 bg-accent-soft p-5 text-[14px] leading-relaxed">
+                    <div role="alert" className="rounded-[var(--radius-card)] border border-accent/50 bg-accent-soft p-5 text-[14px] leading-relaxed">
                       {serverError}
                       {siteConfig.email && (
                         <> Vous pouvez aussi m&apos;écrire directement à <a className="underline underline-offset-4" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.</>
@@ -423,7 +423,7 @@ export function ProjectForm() {
 
           <div className="mt-12 flex flex-col-reverse gap-3 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
             {step > 0 ? (
-              <button type="button" onClick={() => goTo(step - 1)} className="rounded-full px-4 py-3 text-[15px] text-mute transition-colors hover:text-fg">
+              <button type="button" onClick={() => goTo(step - 1)} className="rounded-md px-4 py-3 text-[15px] text-mute transition-colors hover:text-fg">
                 ← Retour
               </button>
             ) : (
@@ -470,7 +470,7 @@ function Recap({ draft, onEdit }: { draft: Draft; onEdit: (step: number) => void
     { step: 3, title: "Contact", rows: [["Nom", draft.fullName], ["E-mail", draft.email], ["Téléphone", draft.phone]] },
   ];
   return (
-    <div className="divide-y divide-line rounded-2xl border border-line">
+    <div className="divide-y divide-line rounded-[var(--radius-card)] border border-line">
       {groups.map((g) => (
         <div key={g.title} className="p-5 sm:p-6">
           <div className="mb-3 flex items-center justify-between">

@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
-import "@fontsource-variable/inter-tight";
-import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/schibsted-grotesk";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { Header } from "@/components/layout/Header";
@@ -63,10 +60,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
         </noscript>
       </head>
-      <body className="grain">
+      <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Header />
-        <main id="contenu" className="relative z-10">{children}</main>
+        <main id="contenu" className="relative z-10 pb-32">{children}</main>
         <Footer />
       </body>
     </html>

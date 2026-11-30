@@ -1,32 +1,65 @@
-import { featuredProjects } from "@/content/projects";
+import Image from "next/image";
+import Link from "next/link";
+import { projects } from "@/content/projects";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { NextProjectCard } from "@/components/projects/NextProjectCard";
+import { Arrow } from "@/components/ui/Button";
 
 export function FeaturedProjects() {
-  const list = featuredProjects();
+  const real = projects.filter((p) => p.featured && !p.demo);
+  const demos = projects.filter((p) => p.featured && p.demo);
   return (
-    <section className="container-x mt-32 md:mt-44" aria-labelledby="realisations">
-      <SectionHeading
-        eyebrow="Réalisations"
-        title={<span id="realisations">Ce que j&apos;ai <em>déjà fait</em>.</span>}
-        intro="Deux vrais projets dont je suis assez fier, le site d'une asso landaise et un agenda monté avec ma promo. Et trois démos, chacune dans un style qui n'a rien à voir avec les autres : brutaliste pour un plombier, sombre et immersif pour une école de surf, éditorial pour une cave à manger."
-        aside={<ButtonLink href="/realisations" variant="ghost" arrow>Toutes les réalisations</ButtonLink>}
-      />
-      <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
-        {list.map((p, i) => (
-          <Reveal key={p.slug} delay={(i % 2) * 0.08} className="">
-            <ProjectCard project={p} index={i} />
-          </Reveal>
-        ))}
-        {list.length % 2 === 1 && (
-          <Reveal delay={0.08}>
-            <NextProjectCard />
-          </Reveal>
-        )}
-      </div>
-    </section>
+    <>
+      <section className="container-x mt-10" aria-labelledby="projets">
+        <SectionHeading title={<span id="projets">Ce que j&apos;ai livré</span>} intro="Pas encore des dizaines de projets, mais des vrais, avec de vraies personnes derrière." />
+        <div className="space-y-24">
+          {real.map((p, i) => (
+            <Reveal key={p.slug}>
+              <article className="grid gap-8 lg:grid-cols-12 lg:items-center">
+                <Link href={`/realisations/${p.slug}`} className={`group block lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
+                  <span className="relative block aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] border border-line-strong bg-surface">
+                    {p.cover && <Image src={p.cover} alt={`Aperçu du projet ${p.name}`} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]" />}
+                  </span>
+                </Link>
+                <div className="lg:col-span-5">
+                  <p className="eyebrow">{p.year}</p>
+                  <h3 className="mt-2 text-[clamp(1.9rem,3.4vw,2.6rem)] font-semibold leading-tight tracking-[-0.03em]">{p.name}</h3>
+                  <dl className="mt-6 space-y-5 text-[16px] leading-relaxed">
+                    {p.need && (
+                      <div>
+                        <dt className="font-medium">Le besoin</dt>
+                        <dd className="mt-1 text-mute">{p.need}</dd>
+                      </div>
+                    )}
+                    {p.did && (
+                      <div>
+                        <dt className="font-medium">Ce que j&apos;ai fait</dt>
+                        <dd className="mt-1 text-mute">{p.did}</dd>
+                      </div>
+                    )}
+                  </dl>
+                  <Link href={`/realisations/${p.slug}`} className="group mt-7 inline-flex items-center gap-2 text-[15px] font-medium underline decoration-fg/30 underline-offset-4 hover:decoration-accent">
+                    Voir le projet en détail <Arrow />
+                  </Link>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {demos.length > 0 && (
+        <section className="container-x mt-32" aria-labelledby="demos">
+          <SectionHeading
+            title={<span id="demos">{demos.length} démos, {demos.length} styles</span>}
+            intro="J'ai inventé des entreprises du coin pour montrer des styles très différents. Si l'un d'eux vous parle, dites-le-moi, on part de là."
+          />
+          <div className="grid gap-x-6 gap-y-12 md:grid-cols-3">
+            {demos.map((p) => <ProjectCard key={p.slug} project={p} compact />)}
+          </div>
+        </section>
+      )}
+    </>
   );
 }

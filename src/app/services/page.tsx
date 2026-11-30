@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Faq } from "@/components/ui/Faq";
+import { Method } from "@/components/home/Method";
 import { faq } from "@/content/faq";
 import { JsonLd, faqPage } from "@/lib/jsonld";
 
@@ -21,16 +22,16 @@ export default function ServicesPage() {
       <JsonLd data={faqPage(faq)} />
       <PageHeader
         eyebrow="Services"
-        title={<>Ce que <em>je sais faire</em>.</>}
+        title={<>Ce que je sais faire.</>}
         intro="Je peux m'occuper de tout le projet ou juste d'un morceau. Dites-moi ce qui vous manque."
       />
 
-      <section className="container-x space-y-6">
+      <section className="container-x">
         {services.map((s) => (
           <Reveal key={s.id}>
-            <article id={s.id} className="card scroll-mt-28 grid gap-10 p-8 transition-colors duration-300 hover:border-line-strong md:grid-cols-12 md:p-12">
+            <article id={s.id} className="scroll-mt-24 grid gap-8 border-t border-fg py-10 md:grid-cols-12 md:py-14">
               <div className="md:col-span-5">
-                <h2 className="display text-[clamp(2.2rem,4vw,3.4rem)]">{s.title}</h2>
+                <h2 className="display text-[clamp(2rem,3.6vw,3rem)]">{s.title}</h2>
                 <p className="mt-4 text-[17px] text-fg/80">{s.short}</p>
               </div>
               <div className="md:col-span-6 md:col-start-7">
@@ -38,7 +39,7 @@ export default function ServicesPage() {
                 <ul className="mt-8 grid gap-3 sm:grid-cols-2">
                   {s.details.map((d) => (
                     <li key={d} className="flex gap-3 text-[15px]">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
+                      <span className="mt-2 size-1.5 shrink-0 bg-accent" aria-hidden />
                       {d}
                     </li>
                   ))}
@@ -52,8 +53,10 @@ export default function ServicesPage() {
         ))}
       </section>
 
+      <Method />
+
       <section className="container-x mt-32">
-        <SectionHeading eyebrow="Questions fréquentes" title={<>Avant de <em>m&apos;écrire</em>.</>} />
+        <SectionHeading eyebrow="Questions fréquentes" title={<>Avant de m&apos;écrire.</>} />
         <Faq />
       </section>
 

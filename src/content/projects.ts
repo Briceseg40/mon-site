@@ -38,6 +38,10 @@ export type Project = {
   placeholder?: boolean;
   /** Site de démonstration pour une entreprise fictive. */
   demo?: boolean;
+  /** Le besoin de départ, en une phrase (accueil). */
+  need?: string;
+  /** Ce que j'ai fait moi, en une phrase (accueil). */
+  did?: string;
   /** Captures mobiles, affichées en format téléphone. */
   mobileShots?: { src: string; alt: string }[];
   /** Teinte (0-360) du visuel généré quand il n'y a pas d'image. */
@@ -62,6 +66,8 @@ export const projects: Project[] = [
     slug: "agendsup",
     name: "AgendSup",
     category: "web-app",
+    need: "Que les délégués publient les devoirs et que toute la promo les retrouve au même endroit, avec des séances de révision entre étudiants.",
+    did: "Projet d'équipe à l'IUT. J'ai fait l'identité visuelle, la mascotte AgendBoy, la navigation et une bonne partie des écrans.",
     summary: "L'agenda partagé d'une promo, avec un rôle pour chacun.",
     description: [
       "Une application web pour que les délégués publient les devoirs, que les étudiants les consultent et que ceux qui maîtrisent une matière proposent des séances de révision.",
@@ -87,6 +93,8 @@ export const projects: Project[] = [
     slug: "odo40",
     name: "ODO40",
     category: "site",
+    need: "Une association landaise qui voulait faire connaître les libellules et recueillir les observations du public.",
+    did: "Le site livré en 2023, puis repris de zéro en 2026 avec des illustrations dessinées pour l'occasion.",
     summary: "Le site d'une association landaise qui protégeait les libellules.",
     description: [
       "ODO40, ou ODO des Landes, était une association de protection des libellules et des demoiselles. Je lui ai livré son site en 2023. L'association a depuis fermé ses portes, et je le montre ici avec l'accord de sa fondatrice.",

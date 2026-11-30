@@ -1,46 +1,39 @@
-import Image from "next/image";
-import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
+import { siteConfig } from "@/config/site";
 
-const shots = [
-  { href: "/realisations/odo40", src: "/projects/odo40/accueil.webp", alt: "Page d'accueil du site ODO40", caption: "ODO40, une asso des Landes", rotate: -3 },
-  { href: "/realisations/agendsup", src: "/projects/agendsup/04c-agenda-detail-devoir.webp", alt: "L'agenda d'AgendSup", caption: "AgendSup, avec ma promo", rotate: 2.5 },
+const facts: [string, string][] = [
+  ["Basé à", "Anglet"],
+  ["En parallèle", "BUT Informatique, IUT de Bayonne"],
+  ["Interlocuteur", "Moi, du premier message à la mise en ligne"],
 ];
 
 export function Hero() {
-
   return (
-    <section className="relative pb-20 pt-36 md:pb-28 md:pt-44">
-      <div className="container-x grid items-center gap-y-16 lg:grid-cols-12 lg:gap-x-12">
-        <div className="lg:col-span-6">
-          <h1 className="display text-[clamp(3rem,7vw,6rem)]">
-            Je code des sites et des applis depuis <em>Anglet</em>.
-          </h1>
+    <section className="pb-24 pt-32 md:pb-32 md:pt-44">
+      <div className="container-x">
+        <h1 className="display max-w-5xl text-[clamp(2.8rem,7.2vw,6.2rem)]">
+          Des sites internet pour les pros du Pays basque, faits par un développeur <em>du coin</em>.
+        </h1>
 
-          <p style={{ animationDelay: "0.1s" }} className="rise mt-8 max-w-xl text-[18px] leading-relaxed text-mute md:text-[19px]">
-            Moi c&apos;est <span className="text-fg">Brice</span>, 25 ans, en dernière année de BUT Informatique à Bayonne. À côté des cours, je
-            prends des projets de sites et d&apos;outils web. Vous m&apos;écrivez, on en discute, et c&apos;est moi qui fais tout de A à Z.
-          </p>
-
-          <div style={{ animationDelay: "0.2s" }} className="rise mt-10 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/demarrer-un-projet" arrow>Me parler de votre projet</ButtonLink>
-            <ButtonLink href="/realisations" variant="ghost">Voir ce que j&apos;ai fait</ButtonLink>
+        <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:items-end">
+          <div className="rise lg:col-span-6">
+            <p className="text-[18px] leading-relaxed text-fg/80 md:text-[20px]">
+              Moi c&apos;est {siteConfig.person.firstName}, {siteConfig.person.age} ans. Je code tout moi-même depuis Anglet, sans thème acheté, et c&apos;est
+              moi qui réponds à vos messages.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/demarrer-un-projet" arrow>Me parler de votre projet</ButtonLink>
+              <ButtonLink href="/realisations" variant="ghost">Voir mes projets</ButtonLink>
+            </div>
           </div>
-        </div>
-
-        <div className="relative lg:col-span-6">
-          <div className="grid gap-10 sm:grid-cols-2 sm:gap-6 lg:block">
-            {shots.map((s, i) => (
-              <div key={s.href} className={`rise ${i === 0 ? "lg:w-[82%]" : "lg:mt-4 lg:ml-auto lg:w-[72%]"}`} style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
-                <Link href={s.href} className="group block" style={{ transform: `rotate(${s.rotate}deg)` }}>
-                  <span className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-line bg-surface shadow-[0_24px_50px_-24px_rgb(14_14_16/0.35)] transition-transform duration-500 group-hover:-translate-y-1">
-                    <Image src={s.src} alt={s.alt} fill priority={i === 0} sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw" className="object-cover object-top" />
-                  </span>
-                  <span className="mt-3 block font-serif text-[17px] italic text-mute transition-colors group-hover:text-accent">{s.caption}</span>
-                </Link>
+          <dl className="rise divide-y divide-line-strong border-y border-line-strong text-[15px] lg:col-span-5 lg:col-start-8" style={{ animationDelay: "0.1s" }}>
+            {facts.map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-6 py-3.5">
+                <dt className="text-mute">{k}</dt>
+                <dd className="text-right">{v}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
     </section>

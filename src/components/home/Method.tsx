@@ -4,28 +4,20 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function Method() {
   return (
-    <section className="container-x mt-32 md:mt-44" aria-labelledby="methode">
-      <SectionHeading
-        eyebrow="Méthode"
-        title={<span id="methode">Comment <em>ça se passe</em>.</span>}
-        intro="Rien de compliqué, et vous savez toujours où on en est."
-      />
-      <ol className="relative grid gap-4 md:grid-cols-5">
-        <div aria-hidden className="horizon absolute left-0 right-0 top-[34px] hidden md:block" />
-        {method.map((m, i) => (
-          <li key={m.step} className="relative"><Reveal delay={i * 0.08} className="h-full">
-            <div className="relative mb-8 hidden size-[17px] translate-y-[26px] rounded-full border border-accent bg-canvas md:block" aria-hidden>
-              <span className="absolute inset-1 rounded-full bg-accent" />
-            </div>
-            <div className="card h-full p-6 md:mt-6">
-              <p className="font-mono text-[12px] text-accent">{m.step}</p>
-              <h3 className="mt-4 text-[19px] font-medium">{m.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-mute">{m.text}</p>
-              <p className="eyebrow mt-6">{m.duration}</p>
-            </div>
-          </Reveal></li>
-        ))}
-      </ol>
+    <section className="container-x mt-32" aria-labelledby="methode">
+      <SectionHeading title={<span id="methode">Comment ça se passe</span>} intro="Rien de compliqué, et vous savez toujours où on en est." />
+      <Reveal>
+        <ol className="border-t border-line-strong">
+          {method.map((m, i) => (
+            <li key={m.step} className="grid gap-2 border-b border-line-strong py-6 md:grid-cols-12 md:gap-8">
+              <p className="text-[15px] font-semibold text-accent md:col-span-1">{i + 1}</p>
+              <h3 className="text-[20px] font-semibold tracking-[-0.02em] md:col-span-4">{m.title}</h3>
+              <p className="text-[16px] leading-relaxed text-mute md:col-span-5">{m.text}</p>
+              <p className="text-[14px] text-mute md:col-span-2 md:text-right">{m.duration}</p>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
     </section>
   );
 }

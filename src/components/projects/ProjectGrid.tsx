@@ -25,12 +25,12 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
               type="button"
               aria-pressed={active === f.id}
               onClick={() => setActive(f.id)}
-              className={`rounded-full border px-4 py-2 text-[14px] transition-colors duration-200 ${
+              className={`rounded-md border px-4 py-2 text-[14px] transition-colors duration-200 ${
                 active === f.id ? "border-fg bg-fg text-canvas" : "border-line-strong text-mute hover:text-fg"
               }`}
             >
               {f.label}
-              <span className="ml-2 font-mono text-[11px] opacity-60">{counts[f.id]}</span>
+              <span className="ml-2 text-[12px] opacity-60">{counts[f.id]}</span>
             </button>
           ))}
         </div>

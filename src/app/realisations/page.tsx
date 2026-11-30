@@ -15,13 +15,13 @@ export default function RealisationsPage() {
     <>
       <PageHeader
         eyebrow="Réalisations"
-        title={<>Ce que j&apos;ai <em>construit</em>.</>}
+        title={<>Ce que j&apos;ai construit.</>}
         intro="Pour chaque projet, je raconte d'où on est partis et ce que j'ai fait moi. La liste est courte pour l'instant, elle va grandir."
       />
       <section className="container-x">
         <ProjectGrid projects={projects} />
       </section>
-      <CtaBanner title={<>Et votre projet, <em>il ressemble à quoi</em> ?</>} />
+      <CtaBanner title={<>Et votre projet, il ressemble à quoi ?</>} />
     </>
   );
 }

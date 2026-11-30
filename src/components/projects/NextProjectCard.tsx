@@ -11,7 +11,7 @@ export function NextProjectCard() {
       <p className="eyebrow relative">Votre projet</p>
       <div className="relative">
         <p className="display text-[clamp(2.2rem,4vw,3.4rem)]">
-          La suivante, <em>ce sera peut-être la vôtre</em>.
+          La suivante, ce sera peut-être la vôtre.
         </p>
         <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-mute">Racontez-moi votre idée, je vous réponds moi-même.</p>
         <span className="mt-8 inline-flex items-center gap-2 text-[15px] font-medium transition-colors group-hover:text-accent">

@@ -13,7 +13,7 @@ export default function StartProjectPage() {
     <>
       <PageHeader
         eyebrow="Démarrer un projet"
-        title={<>Parlez-moi de <em>votre projet</em>.</>}
+        title={<>Parlez-moi de votre projet.</>}
         intro="Cinq petites étapes, et la plupart des champs sont facultatifs. Je lis chaque demande moi-même."
       />
       <div className="container-x">

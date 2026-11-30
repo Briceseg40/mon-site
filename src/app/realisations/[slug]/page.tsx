@@ -62,7 +62,7 @@ export default async function ProjectPage({ params }: Params) {
           <p className="mt-6 max-w-2xl text-[19px] leading-relaxed text-mute">{project.summary}</p>
         </Reveal>
 
-        <Reveal delay={0.1} className="group relative mt-14 aspect-[16/9] overflow-hidden rounded-[2rem] border border-line">
+        <Reveal delay={0.1} className="group relative mt-14 aspect-[16/9] overflow-hidden rounded-[var(--radius-card)] border border-line">
           <ProjectVisual project={project} priority sizes="100vw" />
         </Reveal>
 
@@ -76,7 +76,7 @@ export default async function ProjectPage({ params }: Params) {
                 <dt className="eyebrow">Technologies</dt>
                 <dd className="mt-3 flex flex-wrap gap-2">
                   {project.stack.map((t) => (
-                    <span key={t} className="rounded-full border border-line-strong px-3 py-1 text-[13px]">{t}</span>
+                    <span key={t} className="rounded-sm border border-line-strong px-2.5 py-1 text-[13px]">{t}</span>
                   ))}
                 </dd>
               </div>
@@ -104,7 +104,7 @@ export default async function ProjectPage({ params }: Params) {
         {project.mobileShots && project.mobileShots.length > 0 && (
           <div className="mx-auto mt-16 grid max-w-4xl grid-cols-3 gap-4 md:gap-8">
             {project.mobileShots.map((s, i) => (
-              <Reveal key={s.src} delay={i * 0.08} className="relative aspect-[600/1022] overflow-hidden rounded-[1.6rem] border border-line shadow-[0_20px_40px_-24px_rgb(14_14_16/0.35)]">
+              <Reveal key={s.src} delay={i * 0.08} className="relative aspect-[600/1022] overflow-hidden rounded-[1.2rem] border border-line shadow-[0_20px_40px_-24px_rgb(14_14_16/0.35)]">
                 <Image src={s.src} alt={s.alt} fill sizes="(min-width: 768px) 280px, 33vw" className="object-cover object-top" />
               </Reveal>
             ))}
@@ -118,7 +118,7 @@ export default async function ProjectPage({ params }: Params) {
           </Link>
         )}
       </section>
-      <CtaBanner title={<>Un projet <em>dans ce genre</em> ?</>} />
+      <CtaBanner title={<>Un projet dans ce genre ?</>} />
     </>
   );
 }

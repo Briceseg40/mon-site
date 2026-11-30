@@ -24,7 +24,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="À propos"
-        title={<>Salut, moi c&apos;est <em>{person.firstName}</em>.</>}
+        title={<>Salut, moi c&apos;est {person.firstName}.</>}
         intro={`J'ai ${person.age} ans, je travaille depuis Anglet et je finis mon BUT Informatique à Bayonne.`}
       />
 
@@ -37,7 +37,7 @@ export default function AboutPage() {
             <div>
               <dt className="eyebrow">Ce que j&apos;utilise</dt>
               <dd className="mt-3 flex flex-wrap gap-2">
-                {tools.map((t) => <span key={t} className="rounded-full border border-line-strong px-3 py-1 text-[13px]">{t}</span>)}
+                {tools.map((t) => <span key={t} className="rounded-sm border border-line-strong px-2.5 py-1 text-[13px]">{t}</span>)}
               </dd>
             </div>
           </dl>
@@ -65,7 +65,7 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      <CtaBanner title={<>On en <em>parle</em> ?</>} />
+      <CtaBanner title={<>On en parle ?</>} />
     </>
   );
 }

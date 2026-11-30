@@ -49,7 +49,7 @@ export default async function CityPage({ params }: Params) {
           },
         ]}
       />
-      <PageHeader eyebrow={`${city.name} et alentours`} title={<>Création de site internet à <em>{city.name}</em>.</>} intro={city.intro}>
+      <PageHeader eyebrow={`${city.name} et alentours`} title={<>Création de site internet à {city.name}.</>} intro={city.intro}>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="/demarrer-un-projet" arrow>Me parler de votre projet</ButtonLink>
           <ButtonLink href="/realisations" variant="ghost">Voir mes projets</ButtonLink>
@@ -63,7 +63,7 @@ export default async function CityPage({ params }: Params) {
       </section>
 
       <section className="container-x mt-28">
-        <SectionHeading eyebrow="Ce que je fais" title={<>Pour votre activité à <em>{city.name}</em>.</>} />
+        <SectionHeading eyebrow="Ce que je fais" title={<>Pour votre activité à {city.name}.</>} />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
             <li key={s.id}>
@@ -77,14 +77,14 @@ export default async function CityPage({ params }: Params) {
       </section>
 
       <section className="container-x mt-28">
-        <SectionHeading eyebrow="Réalisations" title={<>Ce que j&apos;ai <em>déjà fait</em>.</>} />
+        <SectionHeading eyebrow="Réalisations" title={<>Ce que j&apos;ai déjà fait.</>} />
         <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
           {projects.filter((p) => p.featured).map((p) => <ProjectCard key={p.slug} project={p} />)}
         </div>
       </section>
 
       <section className="container-x mt-28">
-        <SectionHeading eyebrow="Questions" title={<>Questions <em>pratiques</em>.</>} />
+        <SectionHeading eyebrow="Questions" title={<>Questions pratiques.</>} />
         <div className="divide-y divide-line border-y border-line">
           {city.faq.map((f) => (
             <div key={f.q} className="py-6">
@@ -105,7 +105,7 @@ export default async function CityPage({ params }: Params) {
         </p>
       </section>
 
-      <CtaBanner title={<>Un projet à <em>{city.name}</em> ?</>} />
+      <CtaBanner title={<>Un projet à {city.name} ?</>} />
     </>
   );
 }
