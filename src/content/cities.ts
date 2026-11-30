@@ -21,7 +21,7 @@ export const cities: City[] = [
     intro: "Je travaille depuis Anglet. Si vous êtes ici aussi, on est voisins, et ça simplifie pas mal de choses.",
     paragraphs: [
       "À Anglet, beaucoup d'activités vivent de la saison. Écoles de surf, locations, restaurants près des plages, artisans qui tournent entre la Chambre d'Amour et le centre. Pour eux, un site doit surtout marcher sur téléphone et dire en deux secondes comment réserver ou appeler.",
-      "C'est exactement ce que j'ai voulu montrer avec mes deux démos. Hegoaize Surf Eskola, une école de surf inventée à Anglet avec réservation et horaires calés sur la marée. Et Itsaslur Plomberie, un plombier fictif installé ici, avec une barre d'appel toujours visible et une page par commune.",
+      "C'est exactement ce que j'ai voulu montrer avec deux de mes démos, chacune dans un style très différent. Hegoaize Surf Eskola, une école de surf inventée à Anglet avec réservation et horaires calés sur la marée. Et Itsaslur Plomberie, un plombier fictif installé ici, avec une barre d'appel toujours visible et une page par commune.",
       "Je ne vends pas de thème tout prêt. Je pars de votre activité, je fais les maquettes, puis je code le site moi-même. Vous avez un seul interlocuteur du premier message à la mise en ligne.",
     ],
     faq: [

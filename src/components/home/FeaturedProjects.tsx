@@ -12,7 +12,7 @@ export function FeaturedProjects() {
       <SectionHeading
         eyebrow="Réalisations"
         title={<span id="realisations">Ce que j&apos;ai <em>déjà fait</em>.</span>}
-        intro="Deux vrais projets dont je suis assez fier, le site d'une asso landaise et un agenda monté avec ma promo. Et deux démos, pour montrer ce que je ferais pour un plombier ou une école de surf."
+        intro="Deux vrais projets dont je suis assez fier, le site d'une asso landaise et un agenda monté avec ma promo. Et trois démos, chacune dans un style qui n'a rien à voir avec les autres : brutaliste pour un plombier, sombre et immersif pour une école de surf, éditorial pour une cave à manger."
         aside={<ButtonLink href="/realisations" variant="ghost" arrow>Toutes les réalisations</ButtonLink>}
       />
       <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">

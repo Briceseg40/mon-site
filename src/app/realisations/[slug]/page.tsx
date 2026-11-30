@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { categoryLabel, getProject, projects } from "@/content/projects";
 import { ProjectVisual } from "@/components/projects/ProjectVisual";
+import { TemplateTag } from "@/components/projects/TemplateTag";
 import { PlaceholderBadge } from "@/components/projects/PlaceholderBadge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -40,6 +41,7 @@ export default async function ProjectPage({ params }: Params) {
     ["Catégorie", categoryLabel(project.category)],
     project.year && ["Année", project.year],
     project.role && ["Mon rôle", project.role],
+    project.template && ["Direction artistique", `${project.template.style}, typographies ${project.template.fonts}`],
   ].filter(Boolean) as [string, string][];
 
   return (
@@ -53,6 +55,7 @@ export default async function ProjectPage({ params }: Params) {
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <span className="eyebrow">{categoryLabel(project.category)}</span>
             {project.placeholder && <PlaceholderBadge />}
+            {project.template && <TemplateTag template={project.template} />}
             {project.demo && <PlaceholderBadge label="Démo, entreprise fictive" />}
           </div>
           <h1 className="display mt-6 max-w-5xl text-[clamp(3rem,8vw,7rem)]">{project.name}</h1>

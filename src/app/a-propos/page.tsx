@@ -18,7 +18,7 @@ export default function AboutPage() {
   const facts: [string, string][] = [
     ["Basé à", siteConfig.location],
     ["Études", `${person.studies}, ${person.school}`],
-    ["Projets", "Deux vrais, deux démos"],
+    ["Projets", "Deux vrais, trois démos"],
   ];
   return (
     <>

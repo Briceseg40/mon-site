@@ -42,6 +42,19 @@ export type Project = {
   mobileShots?: { src: string; alt: string }[];
   /** Teinte (0-360) du visuel généré quand il n'y a pas d'image. */
   hue?: number;
+  /**
+   * Direction artistique d'une démo. Chaque démo est un « template » au style
+   * volontairement opposé aux autres (typo, grille, palette, ton).
+   */
+  template?: {
+    number: string;
+    style: string;
+    /** Couleurs principales, affichées en pastilles sur la carte. */
+    palette: string[];
+    fonts: string;
+    /** Cadrage de la capture sur les cartes (object-position CSS). */
+    focus?: string;
+  };
 };
 
 export const projects: Project[] = [
@@ -100,9 +113,10 @@ export const projects: Project[] = [
     name: "Itsaslur Plomberie",
     category: "demo",
     demo: true,
-    summary: "Une démo de site pour un plombier de la côte basque.",
+    summary: "Un site brutaliste, façon panneau de chantier, pour un plombier de la côte basque.",
     description: [
       "Itsaslur Plomberie n'existe pas. J'ai inventé cette entreprise pour montrer à un artisan ce que je peux lui faire, avec un vrai contenu de plombier plutôt qu'un faux texte en latin.",
+      "Pour le style, j'ai pensé à la signalétique de chantier : jaune de balisage et noir, aucun arrondi, des filets épais, une typographie très large en capitales. On comprend en deux secondes qui c'est, où il intervient et quel numéro appeler.",
       "Sur un site d'artisan, presque tout se joue au téléphone. Il y a donc une barre fixe en bas de l'écran pour appeler ou demander un devis, et une page Urgence avec les bons gestes quand l'eau coule encore.",
       "Pour Google, chaque commune a sa page avec son propre texte, de Bayonne à Biarritz. Le devis se remplit en trois étapes et arrive déjà prérempli quand on vient d'une page service. En démo, il n'envoie rien.",
       "Pas de faux avis non plus. J'ai laissé la place pour les avis Google du futur client.",
@@ -124,15 +138,17 @@ export const projects: Project[] = [
     year: "2026",
     role: "Conception et développement, projet perso",
     featured: true,
+    template: { number: "01", style: "Brutaliste", palette: ["#ffd400", "#0b0b0b", "#efede6", "#ff4b12"], fonts: "Archivo Expanded, IBM Plex Mono" },
   },
   {
     slug: "hegoaize-surf",
     name: "Hegoaize Surf Eskola",
     category: "demo",
     demo: true,
-    summary: "Une démo de site avec réservation pour une école de surf à Anglet.",
+    summary: "Un site sombre et immersif, avec réservation, pour une école de surf à Anglet.",
     description: [
       "Hegoaize, c'est le vent du sud en basque. C'est aussi une école de surf qui n'existe pas, que j'ai imaginée sur les plages de la Chambre d'Amour pour montrer ce qu'un site avec réservation peut faire.",
+      "Le site se vit comme une session à l'aube : fond bleu nuit, une seule lueur orangée pour les actions, une typographie très fine et très grande, des sections plein écran. Le menu s'ouvre comme un rideau, sur ordinateur comme sur téléphone.",
       "On réserve en quatre étapes et le prix se met à jour au fil des choix. Les horaires des cours bougent chaque jour avec la marée. En démo la marée est simulée, sur un vrai site je brancherais l'annuaire des marées.",
       "Pour ceux qui hésitent, quelques questions suffisent pour savoir quel cours choisir. La carte des plages est dessinée en SVG, sans Google Maps et sans cookie.",
     ],
@@ -152,9 +168,38 @@ export const projects: Project[] = [
     year: "2026",
     role: "Conception et développement, projet perso",
     featured: true,
+    template: { number: "02", style: "Sombre immersif", palette: ["#061418", "#ff8f5e", "#74d6e2", "#e9f1ee"], fonts: "Outfit, de 100 à 400", focus: "left top" },
+  },
+  {
+    slug: "ardoa",
+    name: "Ardoa",
+    category: "demo",
+    demo: true,
+    summary: "Un site éditorial, façon magazine, pour une cave à manger à Biarritz.",
+    description: [
+      "Ardoa, c'est le vin en basque. C'est aussi une cave à manger qui n'existe pas, que j'ai imaginée à deux rues des Halles de Biarritz. La carte, les vins et les prix sont inventés.",
+      "Ici, j'ai voulu l'inverse de mes autres démos : un site qui se feuillette comme un magazine. Le nom en grand titre de journal, un sommaire numéroté, une citation en pleine page, des lettrines, un éditorial en deux colonnes et une carte présentée avec des points de conduite, comme sur une ardoise.",
+      "Pas de cartes, pas d'ombres, pas de boutons pleins. Une grande didone pour les titres, un texte courant en serif, des filets et de la marge. La réservation se fait en ligne en une page. En démo, elle n'envoie rien.",
+    ],
+    cover: "/projects/ardoa/accueil.webp",
+    screenshots: [
+      { src: "/projects/ardoa/carte.webp", alt: "La carte, présentée par rubriques avec des points de conduite" },
+      { src: "/projects/ardoa/cave.webp", alt: "La cave, en trois colonnes, avec les prix au verre et à la bouteille" },
+      { src: "/projects/ardoa/reserver.webp", alt: "La réservation d'une table" },
+    ],
+    mobileShots: [
+      { src: "/projects/ardoa/mobile-accueil.webp", alt: "La une sur téléphone" },
+      { src: "/projects/ardoa/mobile-carte.webp", alt: "La carte sur téléphone" },
+      { src: "/projects/ardoa/mobile-reserver.webp", alt: "La réservation sur téléphone" },
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    year: "2026",
+    role: "Conception et développement, projet perso",
+    featured: true,
+    template: { number: "03", style: "Éditorial", palette: ["#f3ede2", "#1d1916", "#7d1d2c"], fonts: "Bodoni Moda, Source Serif 4" },
   },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
-export const featuredProjects = () => projects.filter((p) => p.featured).slice(0, 4);
+export const featuredProjects = () => projects.filter((p) => p.featured).slice(0, 6);
 export const categoryLabel = (id: CategoryId) => categories.find((c) => c.id === id)?.label ?? id;
