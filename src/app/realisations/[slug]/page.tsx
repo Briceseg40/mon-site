@@ -72,14 +72,14 @@ export default async function ProjectPage({ params }: Params) {
               {facts.map(([k, v]) => (
                 <div key={k}><dt className="eyebrow">{k}</dt><dd className="mt-1.5 text-[16px]">{v}</dd></div>
               ))}
-              <div>
+              {project.stack.length > 0 && <div>
                 <dt className="eyebrow">Technologies</dt>
                 <dd className="mt-3 flex flex-wrap gap-2">
                   {project.stack.map((t) => (
                     <span key={t} className="rounded-sm border border-line-strong px-2.5 py-1 text-[13px]">{t}</span>
                   ))}
                 </dd>
-              </div>
+              </div>}
             </dl>
             <div className="mt-10 flex flex-col gap-3">
               {project.url && <ButtonLink href={project.url} target="_blank" rel="noopener noreferrer" arrow>Voir le projet en ligne</ButtonLink>}
@@ -104,7 +104,7 @@ export default async function ProjectPage({ params }: Params) {
         {project.mobileShots && project.mobileShots.length > 0 && (
           <div className="mx-auto mt-16 grid max-w-4xl grid-cols-3 gap-4 md:gap-8">
             {project.mobileShots.map((s, i) => (
-              <Reveal key={s.src} delay={i * 0.08} className="relative aspect-[600/1022] overflow-hidden rounded-[1.2rem] border border-line shadow-[0_20px_40px_-24px_rgb(14_14_16/0.35)]">
+              <Reveal key={s.src} delay={i * 0.08} className="relative aspect-[9/17] overflow-hidden rounded-[1.2rem] border border-line-strong">
                 <Image src={s.src} alt={s.alt} fill sizes="(min-width: 768px) 280px, 33vw" className="object-cover object-top" />
               </Reveal>
             ))}

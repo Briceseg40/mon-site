@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { projects } from "@/content/projects";
+import { categoryLabel, projects } from "@/content/projects";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -23,7 +23,7 @@ export function FeaturedProjects() {
                   </span>
                 </Link>
                 <div className="lg:col-span-5">
-                  <p className="eyebrow">{p.year}</p>
+                  <p className="eyebrow">{p.year ?? categoryLabel(p.category)}</p>
                   <h3 className="mt-2 text-[clamp(1.9rem,3.4vw,2.6rem)] font-semibold leading-tight tracking-[-0.03em]">{p.name}</h3>
                   <dl className="mt-6 space-y-5 text-[16px] leading-relaxed">
                     {p.need && (
