@@ -15,6 +15,7 @@
   --color-fg: #0e0e10;
   --color-mute: #6b6a66;
   --color-accent: #ec4a17;
+  --color-accent-ink: #c2410c;
   --color-accent-soft: rgb(236 74 23 / 0.08);
   --color-foam: #0f9a87;
   --color-danger: #b42318;
@@ -74,14 +75,16 @@
     @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
   }
   .eyebrow {
-    @apply text-[14px] font-medium text-mute;
+    @apply text-[14px] font-semibold text-accent-ink;
   }
   .display {
     @apply font-sans font-semibold leading-[1.02] tracking-[-0.035em] text-balance;
   }
   .display em {
-    @apply not-italic;
-    background: linear-gradient(transparent 62%, rgb(236 74 23 / 0.28) 62%, rgb(236 74 23 / 0.28) 92%, transparent 92%);
+    @apply not-italic text-accent;
+  }
+  .bg-accent .display em {
+    @apply text-fg;
   }
   .card {
     @apply rounded-[var(--radius-card)] border border-line-strong bg-surface;

@@ -12,7 +12,7 @@ export function Hero() {
     <section className="pb-24 pt-32 md:pb-32 md:pt-44">
       <div className="container-x">
         <h1 className="display max-w-5xl text-[clamp(2.8rem,7.2vw,6.2rem)]">
-          Des sites internet pour les pros du Pays basque, faits par un développeur <em>du coin</em>.
+          Vous avez l&apos;idée, <em>je la code</em>. De&nbsp;A&nbsp;à&nbsp;Z, depuis Anglet.
         </h1>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:items-end">
@@ -29,7 +29,7 @@ export function Hero() {
           <dl className="rise divide-y divide-line-strong border-y border-line-strong text-[15px] lg:col-span-5 lg:col-start-8" style={{ animationDelay: "0.1s" }}>
             {facts.map(([k, v]) => (
               <div key={k} className="flex justify-between gap-6 py-3.5">
-                <dt className="text-mute">{k}</dt>
+                <dt className="font-medium text-accent-ink">{k}</dt>
                 <dd className="text-right">{v}</dd>
               </div>
             ))}

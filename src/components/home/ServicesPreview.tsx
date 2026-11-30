@@ -8,7 +8,7 @@ export function ServicesPreview() {
   return (
     <section className="container-x mt-32" aria-labelledby="services">
       <SectionHeading
-        title={<span id="services">Ce que je peux faire pour vous</span>}
+        title={<span id="services">Ce que je peux faire <em>pour vous</em></span>}
         intro="Surtout des sites vitrines et des petits outils web. Si votre idée ne rentre dans aucune case, écrivez-moi quand même."
         aside={<Link href="/services" className="group inline-flex items-center gap-2 text-[15px] font-medium underline decoration-fg/30 underline-offset-4 hover:decoration-accent">Le détail <Arrow /></Link>}
       />

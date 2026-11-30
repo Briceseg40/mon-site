@@ -14,8 +14,8 @@ export default function OgImage() {
           {siteConfig.brand.name}
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 88, lineHeight: 1.02, letterSpacing: -3 }}>
-          <span>Je code des sites et</span>
-          <span style={{ display: "flex" }}>des applis depuis&nbsp;<span style={{ color: "#ec4a17" }}>Anglet.</span></span>
+          <span>Vous avez l&apos;idée,</span>
+          <span style={{ color: "#ec4a17" }}>je la code.</span>
         </div>
         <div style={{ display: "flex", fontSize: 28, color: "#6b6862" }}>Sites vitrines et applications web · Anglet, Bayonne, Biarritz</div>
       </div>

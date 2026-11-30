@@ -12,7 +12,7 @@ export function AboutPreview() {
       <div className="grid gap-10 border-t border-fg pt-6 md:grid-cols-12">
         <Reveal className="md:col-span-5">
           <h2 id="a-propos" className="display text-[clamp(2.2rem,5vw,3.75rem)]">
-            Pas d&apos;agence, juste moi
+            Pas d&apos;agence, <em>juste moi</em>
           </h2>
         </Reveal>
         <Reveal delay={0.1} className="md:col-span-6 md:col-start-7">

@@ -12,7 +12,7 @@ export function FeaturedProjects() {
   return (
     <>
       <section className="container-x mt-10" aria-labelledby="projets">
-        <SectionHeading title={<span id="projets">Ce que j&apos;ai livré</span>} intro="Pas encore des dizaines de projets, mais des vrais, avec de vraies personnes derrière." />
+        <SectionHeading title={<span id="projets">Ce que j&apos;ai <em>livré</em></span>} intro="Pas encore des dizaines de projets, mais des vrais, avec de vraies personnes derrière." />
         <div className="space-y-24">
           {real.map((p, i) => (
             <Reveal key={p.slug}>
@@ -28,13 +28,13 @@ export function FeaturedProjects() {
                   <dl className="mt-6 space-y-5 text-[16px] leading-relaxed">
                     {p.need && (
                       <div>
-                        <dt className="font-medium">Le besoin</dt>
+                        <dt className="font-semibold text-accent-ink">Le besoin</dt>
                         <dd className="mt-1 text-mute">{p.need}</dd>
                       </div>
                     )}
                     {p.did && (
                       <div>
-                        <dt className="font-medium">Ce que j&apos;ai fait</dt>
+                        <dt className="font-semibold text-accent-ink">Ce que j&apos;ai fait</dt>
                         <dd className="mt-1 text-mute">{p.did}</dd>
                       </div>
                     )}
@@ -52,7 +52,7 @@ export function FeaturedProjects() {
       {demos.length > 0 && (
         <section className="container-x mt-32" aria-labelledby="demos">
           <SectionHeading
-            title={<span id="demos">{demos.length} démos, {demos.length} styles</span>}
+            title={<span id="demos"><em>{demos.length} démos</em>, {demos.length} styles</span>}
             intro="J'ai inventé des entreprises du coin pour montrer des styles très différents. Si l'un d'eux vous parle, dites-le-moi, on part de là."
           />
           <div className="grid gap-x-6 gap-y-12 md:grid-cols-3">

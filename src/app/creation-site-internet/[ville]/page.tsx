@@ -49,7 +49,7 @@ export default async function CityPage({ params }: Params) {
           },
         ]}
       />
-      <PageHeader eyebrow={`${city.name} et alentours`} title={<>Création de site internet à {city.name}.</>} intro={city.intro}>
+      <PageHeader eyebrow={`${city.name} et alentours`} title={<>Création de site internet à <em>{city.name}</em>.</>} intro={city.intro}>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="/demarrer-un-projet" arrow>Me parler de votre projet</ButtonLink>
           <ButtonLink href="/realisations" variant="ghost">Voir mes projets</ButtonLink>
@@ -63,7 +63,7 @@ export default async function CityPage({ params }: Params) {
       </section>
 
       <section className="container-x mt-28">
-        <SectionHeading eyebrow="Ce que je fais" title={<>Pour votre activité à {city.name}.</>} />
+        <SectionHeading eyebrow="Ce que je fais" title={<>Pour votre activité à <em>{city.name}</em>.</>} />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
             <li key={s.id}>
@@ -77,7 +77,7 @@ export default async function CityPage({ params }: Params) {
       </section>
 
       <section className="container-x mt-28">
-        <SectionHeading eyebrow="Réalisations" title={<>Ce que j&apos;ai déjà fait.</>} />
+        <SectionHeading eyebrow="Réalisations" title={<>Ce que j&apos;ai <em>déjà fait</em>.</>} />
         <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
           {projects.filter((p) => p.featured).map((p) => <ProjectCard key={p.slug} project={p} />)}
         </div>

@@ -22,7 +22,7 @@ export default function ServicesPage() {
       <JsonLd data={faqPage(faq)} />
       <PageHeader
         eyebrow="Services"
-        title={<>Ce que je sais faire.</>}
+        title={<>Ce que je <em>sais faire</em>.</>}
         intro="Je peux m'occuper de tout le projet ou juste d'un morceau. Dites-moi ce qui vous manque."
       />
 
@@ -56,7 +56,7 @@ export default function ServicesPage() {
       <Method />
 
       <section className="container-x mt-32">
-        <SectionHeading eyebrow="Questions fréquentes" title={<>Avant de m&apos;écrire.</>} />
+        <SectionHeading eyebrow="Questions fréquentes" title={<>Avant de <em>m&apos;écrire</em>.</>} />
         <Faq />
       </section>
 

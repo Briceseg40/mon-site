@@ -24,7 +24,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="À propos"
-        title={<>Salut, moi c&apos;est {person.firstName}.</>}
+        title={<>Salut, moi c&apos;est <em>{person.firstName}</em>.</>}
         intro={`J'ai ${person.age} ans, je travaille depuis Anglet et je finis mon BUT Informatique à Bayonne.`}
       />
 
