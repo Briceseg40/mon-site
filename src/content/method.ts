@@ -14,7 +14,7 @@ export const method = [
   {
     step: "03",
     title: "On dessine",
-    text: "Je fais les maquettes des écrans importants et on les ajuste ensemble avant d'écrire du code.",
+    text: "Je cherche un style qui vous ressemble, puis je fais les maquettes des écrans importants. On les ajuste ensemble avant d'écrire du code.",
     duration: "1 à 2 semaines",
   },
   {

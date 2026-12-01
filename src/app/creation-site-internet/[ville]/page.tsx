@@ -97,7 +97,7 @@ export default async function CityPage({ params }: Params) {
           Je travaille aussi à{" "}
           {others.map((c, i) => (
             <span key={c.slug}>
-              {i > 0 && " et à "}
+              {i > 0 && (i === others.length - 1 ? " et à " : ", à ")}
               <Link className="text-fg underline underline-offset-4 hover:text-accent" href={`/creation-site-internet/${c.slug}`}>{c.name}</Link>
             </span>
           ))}

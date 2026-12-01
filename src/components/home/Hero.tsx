@@ -3,7 +3,9 @@ import { siteConfig } from "@/config/site";
 
 const facts: [string, string][] = [
   ["Basé à", "Anglet"],
+  ["Zone", "Pays basque et sud des Landes, à distance"],
   ["En parallèle", "BUT Informatique, IUT de Bayonne"],
+  ["Chaque site", "Dessiné sur mesure, jamais tiré d'un modèle"],
   ["Interlocuteur", "Moi, du premier message à la mise en ligne"],
 ];
 
@@ -18,8 +20,9 @@ export function Hero() {
         <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:items-end">
           <div className="rise lg:col-span-6">
             <p className="text-[18px] leading-relaxed text-fg/80 md:text-[20px]">
-              Moi c&apos;est {siteConfig.person.firstName}, {siteConfig.person.age} ans. Je code tout moi-même depuis Anglet, sans thème acheté, et c&apos;est
-              moi qui réponds à vos messages.
+              Moi c&apos;est {siteConfig.person.firstName}, {siteConfig.person.age} ans, et le développement web c&apos;est ma passion. Je ne pars
+              jamais d&apos;un modèle. Votre site, c&apos;est la continuité de votre entreprise. Il la représente, alors je le dessine
+              pour elle et pour personne d&apos;autre.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/demarrer-un-projet" arrow>Me parler de votre projet</ButtonLink>

@@ -1,5 +1,9 @@
 export const faq = [
   {
+    q: "Vous partez d'un modèle ?",
+    a: "Jamais. Je pars de votre métier, de votre façon de parler et de ce qui vous rend différent. Votre site, c'est la continuité de votre entreprise. Il la représente quand vous n'êtes pas là, donc il doit lui ressembler.",
+  },
+  {
     q: "Combien ça coûte ?",
     a: "Ça dépend surtout de ce que le projet doit faire, donc je préfère ne pas vous donner un prix au hasard. On en parle, puis je vous envoie un devis détaillé. Il est gratuit.",
   },

@@ -11,7 +11,19 @@ export function FeaturedProjects() {
   const demos = projects.filter((p) => p.featured && p.demo);
   return (
     <>
-      <section className="container-x mt-10" aria-labelledby="projets">
+      {demos.length > 0 && (
+        <section className="container-x mt-10" aria-labelledby="demos">
+          <SectionHeading
+            title={<span id="demos">Un site qui <em>ressemble</em> à l&apos;entreprise</span>}
+            intro="Un plombier, une école de surf et une cave à manger n'ont rien en commun. Leurs sites non plus. J'ai inventé ces entreprises du coin pour le montrer, chacune avec sa typo, ses couleurs et son ton."
+          />
+          <div className="grid gap-x-6 gap-y-12 md:grid-cols-3">
+            {demos.map((p) => <ProjectCard key={p.slug} project={p} compact />)}
+          </div>
+        </section>
+      )}
+
+      <section className="container-x mt-32" aria-labelledby="projets">
         <SectionHeading title={<span id="projets">Ce que j&apos;ai <em>livré</em></span>} intro="Pas encore des dizaines de projets, mais des vrais, avec de vraies personnes derrière." />
         <div className="space-y-24">
           {real.map((p, i) => (
@@ -49,17 +61,6 @@ export function FeaturedProjects() {
         </div>
       </section>
 
-      {demos.length > 0 && (
-        <section className="container-x mt-32" aria-labelledby="demos">
-          <SectionHeading
-            title={<span id="demos"><em>{demos.length} démos</em>, {demos.length} styles</span>}
-            intro="J'ai inventé des entreprises du coin pour montrer des styles très différents. Si l'un d'eux vous parle, dites-le-moi, on part de là."
-          />
-          <div className="grid gap-x-6 gap-y-12 md:grid-cols-3">
-            {demos.map((p) => <ProjectCard key={p.slug} project={p} compact />)}
-          </div>
-        </section>
-      )}
     </>
   );
 }

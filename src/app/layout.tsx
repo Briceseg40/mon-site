@@ -6,12 +6,12 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
 const description =
-  "Développeur web à Anglet, je crée des sites internet et des applications sur mesure pour les artisans et les indépendants du Pays basque. Devis gratuit.";
+  "Développeur web à Anglet, je crée des sites sur mesure qui ressemblent vraiment à votre entreprise, pour les artisans et les indépendants du Pays basque. Devis gratuit.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: { default: `${siteConfig.brand.name} · Création de sites internet à Anglet, Bayonne et Biarritz`, template: `%s · ${siteConfig.brand.name}` },
-  keywords: ["création site internet Anglet", "développeur web Anglet", "création site internet Bayonne", "création site internet Biarritz", "site vitrine Pays basque", "développeur freelance Pays basque"],
+  keywords: ["création site internet Anglet", "développeur web Anglet", "création site internet Bayonne", "création site internet Biarritz", "création site internet Saint-Jean-de-Luz", "création site internet Hossegor", "site vitrine Pays basque", "développeur freelance Pays basque"],
   formatDetection: { telephone: false },
   description,
   applicationName: siteConfig.brand.name,
@@ -37,6 +37,9 @@ const jsonLd = {
     { "@type": "City", name: "Anglet" },
     { "@type": "City", name: "Bayonne" },
     { "@type": "City", name: "Biarritz" },
+    { "@type": "City", name: "Saint-Jean-de-Luz" },
+    { "@type": "City", name: "Soorts-Hossegor" },
+    { "@type": "City", name: "Capbreton" },
     { "@type": "AdministrativeArea", name: "Pays basque" },
   ],
   address: { "@type": "PostalAddress", addressLocality: "Anglet", postalCode: "64600", addressRegion: "Nouvelle-Aquitaine", addressCountry: "FR" },
