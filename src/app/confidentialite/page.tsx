@@ -8,13 +8,13 @@ export const metadata: Metadata = { title: "Politique de confidentialité", alte
 
 export default function PrivacyPage() {
   const { person } = siteConfig;
-  const contact = siteConfig.email ? <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> : <>via le <Link href="/demarrer-un-projet">formulaire de contact</Link></>;
+  const contact = siteConfig.legal.email ? <a href={`mailto:${siteConfig.legal.email}`}>{siteConfig.legal.email}</a> : <>via le <Link href="/demarrer-un-projet">formulaire de contact</Link></>;
   return (
     <>
       <PageHeader eyebrow="Informations" title="Politique de confidentialité" intro="Ce que je fais de vos données, en clair." />
       <Prose>
         <h2>Responsable du traitement</h2>
-        <p>{person.firstName} {person.lastName}, joignable {siteConfig.email ? "à " : ""}{contact}.</p>
+        <p>{person.firstName} {person.lastName}, joignable {siteConfig.legal.email ? "à " : ""}{contact}.</p>
 
         <h2>Données collectées</h2>
         <p>
@@ -44,7 +44,7 @@ export default function PrivacyPage() {
 
         <h2>Vos droits</h2>
         <p>
-          Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos données, ou vous opposer à leur traitement, en écrivant {siteConfig.email ? "à " : ""}{contact}.
+          Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos données, ou vous opposer à leur traitement, en écrivant {siteConfig.legal.email ? "à " : ""}{contact}.
           Vous pouvez aussi saisir la CNIL (cnil.fr) si vous estimez que vos droits ne sont pas respectés.
         </p>
       </Prose>

@@ -18,7 +18,7 @@ export default function LegalPage() {
           {legal.status && <>{legal.status}<br /></>}
           {legal.siret && <>SIRET {legal.siret}<br /></>}
           {legal.address && <>{legal.address}<br /></>}
-          {siteConfig.email ? <>Contact <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></> : <>Contact via le <Link href="/demarrer-un-projet">formulaire de projet</Link></>}
+          {siteConfig.legal.email ? <>Contact <a href={`mailto:${siteConfig.legal.email}`}>{siteConfig.legal.email}</a></> : <>Contact via le <Link href="/demarrer-un-projet">formulaire de projet</Link></>}
         </p>
         <p>Directeur de la publication {person.firstName} {person.lastName}.</p>
         <h2>Hébergement</h2>

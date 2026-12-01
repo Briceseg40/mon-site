@@ -32,6 +32,8 @@ export const siteConfig = {
   },
   /** Mentions légales. À compléter avant la mise en ligne. */
   legal: {
+    /** Adresse affichée dans les mentions légales et la confidentialité. À remplacer par une adresse pro. */
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "brice.seguret@gmail.com",
     status: "",
     siret: "",
     address: "",
