@@ -1,7 +1,7 @@
 export const faq = [
   {
     q: "Vous partez d'un modèle ?",
-    a: "Jamais. Je pars de votre métier, de votre façon de parler et de ce qui vous rend différent. Un site de fleuriste ne doit pas ressembler à un site de garage, même avec le même menu.",
+    a: "Jamais. Je pars de votre métier, de votre façon de parler et de ce qui vous rend différent. Votre site, c'est la continuité de votre entreprise. Il la représente quand vous n'êtes pas là, donc il doit lui ressembler.",
   },
   {
     q: "Combien ça coûte ?",

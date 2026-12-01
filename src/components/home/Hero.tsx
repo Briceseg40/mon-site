@@ -21,8 +21,8 @@ export function Hero() {
           <div className="rise lg:col-span-6">
             <p className="text-[18px] leading-relaxed text-fg/80 md:text-[20px]">
               Moi c&apos;est {siteConfig.person.firstName}, {siteConfig.person.age} ans, et le développement web c&apos;est ma passion. Je ne pars
-              jamais d&apos;un modèle. Chaque site est dessiné pour l&apos;entreprise qu&apos;il présente, et quand on arrive sur le site d&apos;une
-              fleuriste, on doit sentir la fleuriste.
+              jamais d&apos;un modèle. Votre site, c&apos;est la continuité de votre entreprise. Il la représente, alors je le dessine
+              pour elle et pour personne d&apos;autre.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/demarrer-un-projet" arrow>Me parler de votre projet</ButtonLink>
