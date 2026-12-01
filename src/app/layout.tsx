@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   applicationName: siteConfig.brand.name,
   authors: [{ name: `${siteConfig.person.firstName} ${siteConfig.person.lastName}` }],
   alternates: { canonical: "/" },
-  openGraph: { type: "website", locale: "fr_FR", siteName: siteConfig.brand.name, url: "/", description },
+  openGraph: { type: "website", locale: "fr_FR", siteName: siteConfig.brand.name, description },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };

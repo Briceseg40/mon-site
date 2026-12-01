@@ -32,10 +32,10 @@ export const siteConfig = {
   },
   /** Mentions légales. À compléter avant la mise en ligne. */
   legal: {
-    status: "[À compléter] Entrepreneur individuel (micro-entreprise)",
-    siret: "[À compléter]",
-    address: "[À compléter]",
-    host: "[À compléter] Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis",
+    status: "",
+    siret: "",
+    address: "",
+    host: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis",
   },
 } as const;
 
