@@ -1,6 +1,8 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { siteConfig } from "@/config/site";
 
+const perks = ["Un seul interlocuteur", "Fait sur mesure", "Le site est à vous", "Tout à distance"];
+
 const facts: [string, string][] = [
   ["Basé à", "Anglet"],
   ["Zone", "Pays basque et sud des Landes, à distance"],
@@ -28,6 +30,14 @@ export function Hero() {
               <ButtonLink href="/demarrer-un-projet" arrow>Me parler de votre projet</ButtonLink>
               <ButtonLink href="/realisations" variant="ghost">Voir mes projets</ButtonLink>
             </div>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[15px] font-medium">
+              {perks.map((p) => (
+                <li key={p} className="flex items-center gap-2.5">
+                  <span className="size-2 bg-accent" aria-hidden />
+                  {p}
+                </li>
+              ))}
+            </ul>
           </div>
           <dl className="rise divide-y divide-line-strong border-y border-line-strong text-[15px] lg:col-span-5 lg:col-start-8" style={{ animationDelay: "0.1s" }}>
             {facts.map(([k, v]) => (
