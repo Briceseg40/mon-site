@@ -235,6 +235,37 @@ export const projects: Project[] = [
     featured: true,
     template: { number: "03", style: "Éditorial", palette: ["#f3ede2", "#1d1916", "#7d1d2c"], fonts: "Bodoni Moda, Source Serif 4" },
   },
+  {
+    slug: "habia",
+    name: "Habia",
+    category: "demo",
+    demo: true,
+    summary: "Un site institutionnel, clair et accessible, pour une association médico-sociale à Bayonne.",
+    description: [
+      "Habia, c'est le nid en basque. C'est aussi une association d'accompagnement de personnes en situation de handicap et de leurs proches qui n'existe pas. Les services, l'agenda et les récits sont inventés, et aucune photo ne montre une personne accompagnée.",
+      "Une association parle à beaucoup de monde à la fois : la personne concernée, sa famille, les professionnels qui l'orientent, les bénévoles. Dès l'accueil, chacun choisit par où commencer. Pour les accompagnements, on part de sa situation et non de l'organigramme : on choisit la phrase qui nous ressemble.",
+      "L'accessibilité guide toute la conception. Une police dessinée pour les personnes malvoyantes, des contrastes élevés, des liens toujours soulignés, une navigation complète au clavier. Un panneau de confort de lecture règle la taille du texte, le contraste et l'espacement, et chaque page principale a son résumé facile à lire. L'audit automatique ne relève aucune erreur.",
+      "La demande d'aide tient sur une seule page, avec des questions simples, des adaptations proposées et les numéros d'urgence à côté. En démo, elle n'envoie rien.",
+    ],
+    cover: "/projects/habia/accueil.webp",
+    screenshots: [
+      { src: "/projects/habia/accompagnements.webp", alt: "Les accompagnements, à choisir selon sa situation" },
+      { src: "/projects/habia/atelier.webp", alt: "La fiche pratique des ateliers adaptés" },
+      { src: "/projects/habia/agenda.webp", alt: "L'agenda filtrable, avec l'accessibilité de chaque lieu" },
+      { src: "/projects/habia/demande.webp", alt: "La demande d'aide sur une seule page" },
+    ],
+    mobileShots: [
+      { src: "/projects/habia/mobile-accueil.webp", alt: "L'accueil sur téléphone" },
+      { src: "/projects/habia/mobile-accompagnements.webp", alt: "Les accompagnements sur téléphone" },
+      { src: "/projects/habia/mobile-demande.webp", alt: "La demande d'aide sur téléphone" },
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Zod"],
+    url: "https://institutionnel-habia.vercel.app/",
+    year: "2026",
+    role: "Conception et développement, projet perso",
+    featured: true,
+    template: { number: "04", style: "Institutionnel", palette: ["#ffffff", "#13302a", "#2a3a9e", "#e2ecf4"], fonts: "Bricolage Grotesque, Atkinson Hyperlegible Next" },
+  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
