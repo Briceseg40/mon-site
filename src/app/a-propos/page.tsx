@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -53,15 +54,15 @@ export default function AboutPage() {
             OpenClassrooms et en bidouillant des sites WordPress et Shopify.
           </p>
           <p>
-            En 2023, j&apos;ai fait le site d&apos;ODO40, une association des Landes qui protégeait les libellules. L&apos;asso a fermé depuis. J&apos;ai
+            En 2023, j&apos;ai fait le site d&apos;<Link href="/realisations/odo40" className="font-semibold text-accent-ink underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent" target="_blank" rel="noopener noreferrer">ODO40</Link>, une association des Landes qui protégeait les libellules. L&apos;asso a fermé depuis. J&apos;ai
             quand même repris le site en 2026, pour voir ce que je ferais autrement aujourd&apos;hui. Pas mal de choses, en fait.
           </p>
           <p>
-            À l&apos;IUT, on a monté AgendSup à plusieurs, un agenda partagé pour la promo. J&apos;y ai surtout fait le design et une bonne partie du
+            À l&apos;IUT, on a monté <Link href="/realisations/agendsup" className="font-semibold text-accent-ink underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent" target="_blank" rel="noopener noreferrer">AgendSup</Link> à plusieurs, un agenda partagé pour la promo. J&apos;y ai surtout fait le design et une bonne partie du
             front, la mascotte comprise.
           </p>
           <p>
-            Et sur mon temps libre, j&apos;ai fait GreenFrigo, une appli Android pour moins gâcher de nourriture, seul ou en coloc. On scanne ses
+            Et sur mon temps libre, j&apos;ai fait <Link href="/realisations/greenfrigo" className="font-semibold text-accent-ink underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent" target="_blank" rel="noopener noreferrer">GreenFrigo</Link>, une appli Android pour moins gâcher de nourriture, seul ou en coloc. On scanne ses
             courses, l&apos;appli suit les dates et fait le bilan chaque mois.
           </p>
           <p className="text-fg">

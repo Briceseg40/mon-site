@@ -24,12 +24,9 @@ export function AboutPreview() {
             </p>
             <p>
               J&apos;ai {person.age} ans et je suis en troisième année de BUT Informatique à l&apos;{person.school}. Le code, je l&apos;ai appris en
-              cours, mais aussi sur OpenClassrooms et en bidouillant des sites WordPress et Shopify. Sur mon temps libre, j&apos;ai fait
-              GreenFrigo, une appli Android pour moins gâcher de nourriture.
-            </p>
-            <p>
-              Je n&apos;ai ni commerciaux ni bureaux à payer. Si vous m&apos;écrivez, c&apos;est moi qui réponds, et si une idée ne me paraît pas
-              bonne, je vous le dis.
+              cours, mais aussi sur OpenClassrooms et en bidouillant des sites WordPress et Shopify. Sur mon temps libre, j&apos;ai fait{" "}
+              <Link href="/realisations/greenfrigo" className="font-semibold text-accent-ink underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent" target="_blank" rel="noopener noreferrer">GreenFrigo</Link>, une appli Android pour moins gâcher de nourriture, et j&apos;ai repris le site
+              d&apos;<Link href="/realisations/odo40" className="font-semibold text-accent-ink underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent" target="_blank" rel="noopener noreferrer">ODO40</Link>, une association des Landes qui protégeait les libellules.
             </p>
             <p>
               Je suis à <Link className={link} href="/creation-site-internet/anglet">Anglet</Link> et je travaille pour tout le Pays basque et le sud des Landes,
