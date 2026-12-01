@@ -8,9 +8,9 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <AboutPreview />
       <FeaturedProjects />
       <ServicesPreview />
-      <AboutPreview />
       <CtaBanner />
     </>
   );

@@ -50,7 +50,7 @@ export default function AboutPage() {
           </p>
           <p>
             Je suis en troisième année de BUT Informatique à l&apos;{person.school}. Le code, je l&apos;ai appris en cours, mais aussi sur
-            OpenClassrooms et en me cassant les dents sur des sites WordPress et Shopify.
+            OpenClassrooms et en bidouillant des sites WordPress et Shopify.
           </p>
           <p>
             En 2023, j&apos;ai fait le site d&apos;ODO40, une association des Landes qui protégeait les libellules. L&apos;asso a fermé depuis. J&apos;ai
