@@ -12,9 +12,9 @@ export const services: Service[] = [
   {
     id: "site-vitrine",
     title: "Site vitrine",
-    short: "Pour qu'on vous trouve, et qu'on ait envie de vous appeler.",
+    short: "Un site qui vous ressemble, et qui donne envie de vous appeler.",
     benefit:
-      "Les gens vous cherchent sur Google avant de vous appeler. Je fais un site rapide qui dit clairement ce que vous faites, sans thème acheté tout prêt. Et vous pourrez changer vos textes vous-même.",
+      "Les gens vous cherchent sur Google avant de vous appeler. Je dessine un site qui a votre caractère, pas celui d'un thème acheté, et qui dit clairement ce que vous faites. Et vous pourrez changer vos textes vous-même.",
     details: ["Un design fait pour vous", "Référencement local", "Formulaire qui arrive dans votre boîte mail", "Textes modifiables par vous"],
     formType: "site",
   },

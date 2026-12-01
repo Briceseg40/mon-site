@@ -6,7 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
 const description =
-  "Développeur web à Anglet, je crée des sites internet et des applications sur mesure pour les artisans et les indépendants du Pays basque. Devis gratuit.";
+  "Développeur web à Anglet, je crée des sites sur mesure qui ressemblent vraiment à votre entreprise, pour les artisans et les indépendants du Pays basque. Devis gratuit.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
