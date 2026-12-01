@@ -18,7 +18,7 @@ export const cities: City[] = [
     title: "Création de site internet à Anglet",
     description:
       "Développeur web à Anglet, je crée des sites vitrines et des applications sur mesure pour les artisans et les indépendants. Devis gratuit.",
-    intro: "Je travaille depuis Anglet. Si vous êtes ici aussi, on est voisins, et ça simplifie pas mal de choses.",
+    intro: "Je travaille depuis Anglet. Si vous êtes ici aussi, on est voisins, même si tout se fait par écrit ou en appel.",
     paragraphs: [
       "À Anglet, beaucoup d'activités vivent de la saison. Écoles de surf, locations, restaurants près des plages, artisans qui tournent entre la Chambre d'Amour et le centre. Pour eux, un site doit surtout marcher sur téléphone et dire en deux secondes comment réserver ou appeler.",
       "C'est exactement ce que j'ai voulu montrer avec deux de mes démos, chacune dans un style très différent. Hegoaize Surf Eskola, une école de surf inventée à Anglet avec réservation et horaires calés sur la marée. Et Itsaslur Plomberie, un plombier fictif installé ici, avec une barre d'appel toujours visible et une page par commune.",
@@ -26,8 +26,8 @@ export const cities: City[] = [
     ],
     faq: [
       {
-        q: "Vous vous déplacez à Anglet ?",
-        a: "Je suis sur place, donc oui si c'est utile. Mais la plupart du travail se fait très bien par mail, vous n'avez pas besoin de bloquer une demi-journée.",
+        q: "On doit se rencontrer ?",
+        a: "Non. Je travaille à distance, par écrit ou en appel si vous préférez. Vous n'avez pas besoin de bloquer une demi-journée, et moi je peux avancer entre deux cours.",
       },
       {
         q: "Mon activité est saisonnière, ça change quelque chose ?",
@@ -80,6 +80,54 @@ export const cities: City[] = [
       {
         q: "Je peux prendre des réservations directement sur le site ?",
         a: "Oui, avec un formulaire de réservation adapté à votre activité. On peut aussi brancher un paiement d'acompte si vous en avez besoin.",
+      },
+    ],
+  },
+  {
+    slug: "saint-jean-de-luz",
+    name: "Saint-Jean-de-Luz",
+    postalCode: "64500",
+    title: "Création de site internet à Saint-Jean-de-Luz",
+    description:
+      "Création de sites internet pour les commerces, restaurants et indépendants de Saint-Jean-de-Luz. Je travaille à distance depuis Anglet, par écrit ou en appel.",
+    intro: "Je suis à Anglet, à une vingtaine de minutes. Mais on n'aura pas besoin de se croiser, tout se fait par écrit ou en appel.",
+    paragraphs: [
+      "À Saint-Jean-de-Luz, beaucoup de clients découvrent une boutique ou un restaurant sur leur téléphone, en se baladant entre le port et la plage. Le site doit charger vite et dire tout de suite où vous trouver, quand vous êtes ouvert et comment réserver.",
+      "Pour un restaurant ou une cave, j'ai monté la démo Ardoa, un site façon magazine avec une carte qui change selon le marché. Pour une activité qui prend des réservations, la démo Hegoaize montre un parcours en quelques étapes avec le prix qui s'affiche au fur et à mesure.",
+      "Je peux aussi faire une version espagnole ou anglaise si une partie de vos clients vient d'ailleurs.",
+    ],
+    faq: [
+      {
+        q: "Vous ne vous déplacez pas, c'est un problème ?",
+        a: "En pratique, non. On échange par mail, je vous envoie les maquettes et une adresse de test pour suivre l'avancement. Si vous préférez parler de vive voix, on s'appelle.",
+      },
+      {
+        q: "Mon site peut-il être en espagnol ?",
+        a: "Oui. On commence souvent par le français, puis on ajoute l'espagnol ou l'anglais selon vos clients.",
+      },
+    ],
+  },
+  {
+    slug: "hossegor",
+    name: "Hossegor",
+    postalCode: "40150",
+    title: "Création de site internet à Hossegor",
+    description:
+      "Création de sites internet pour les écoles de surf, boutiques et locations d'Hossegor et de Capbreton. Je travaille à distance depuis Anglet, par écrit ou en appel.",
+    intro: "Hossegor, c'est déjà les Landes, mais c'est tout près d'Anglet. Je travaille à distance, par écrit ou en appel, donc ça ne change rien.",
+    paragraphs: [
+      "Entre Hossegor et Capbreton, une bonne partie de l'activité tourne autour de la saison et du surf. Les gens cherchent un cours, une location ou une boutique depuis leur téléphone, souvent la veille. Il leur faut les horaires, les prix et un moyen de réserver sans avoir à appeler.",
+      "C'est exactement ce que j'ai voulu montrer avec Hegoaize, une école de surf que j'ai inventée. La réservation se fait en quatre étapes et les horaires des cours suivent la marée.",
+      "Et puisque ODO40 était une association des Landes, je connais un peu le coin aussi.",
+    ],
+    faq: [
+      {
+        q: "On peut tout faire à distance ?",
+        a: "Oui. Les échanges se font par mail, vous validez les maquettes en ligne et vous suivez l'avancement sur une adresse de test. Un appel si vous en avez envie.",
+      },
+      {
+        q: "Mon activité ferme l'hiver, c'est le bon moment pour faire un site ?",
+        a: "C'est même le meilleur. On a le temps de bien faire et le site est prêt et référencé avant que la saison reparte.",
       },
     ],
   },

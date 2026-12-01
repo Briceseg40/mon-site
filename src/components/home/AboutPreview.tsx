@@ -18,16 +18,16 @@ export function AboutPreview() {
         <Reveal delay={0.1} className="md:col-span-6 md:col-start-7">
           <div className="space-y-5 text-[17px] leading-relaxed text-fg/80">
             <p>
-              J&apos;ai {person.age} ans et je suis en {person.studies} à l&apos;{person.school}. Ce que j&apos;aime, c&apos;est voir un truc
-              que j&apos;ai codé servir à de vraies personnes.
+              J&apos;ai {person.age} ans et je suis en {person.studies} à l&apos;{person.school}. Le développement web, c&apos;est ma passion.
+              C&apos;est pour ça que je code aussi sur mon temps libre, des applis comme GreenFrigo ou des sites comme ceux plus haut.
             </p>
             <p>
               Si vous m&apos;écrivez, c&apos;est moi qui réponds. Les maquettes et le code, c&apos;est moi aussi, donc rien ne se perd en route.
             </p>
             <p>
-              Je suis à <Link className={link} href="/creation-site-internet/anglet">Anglet</Link>, à deux pas de{" "}
-              <Link className={link} href="/creation-site-internet/bayonne">Bayonne</Link> et de{" "}
-              <Link className={link} href="/creation-site-internet/biarritz">Biarritz</Link>. Pour le reste de la France, tout se fait très bien à distance.
+              Je suis à <Link className={link} href="/creation-site-internet/anglet">Anglet</Link> et je travaille pour tout le Pays basque et le sud des Landes,
+              de <Link className={link} href="/creation-site-internet/saint-jean-de-luz">Saint-Jean-de-Luz</Link> à{" "}
+              <Link className={link} href="/creation-site-internet/hossegor">Hossegor</Link>. Je ne me déplace pas, tout se fait par écrit ou en appel.
             </p>
           </div>
           <div className="mt-10">

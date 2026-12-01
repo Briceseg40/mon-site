@@ -18,7 +18,8 @@ export default function AboutPage() {
   const facts: [string, string][] = [
     ["Basé à", siteConfig.location],
     ["Études", `${person.studies}, ${person.school}`],
-    ["Projets", "Deux vrais, trois démos"],
+    ["Projets", "Trois vrais, trois démos"],
+    ["Zone", "Pays basque et sud des Landes, à distance"],
   ];
   return (
     <>
@@ -43,6 +44,10 @@ export default function AboutPage() {
           </dl>
         </Reveal>
         <Reveal delay={0.1} className="space-y-7 text-[18px] leading-relaxed text-fg/85 md:col-span-7 md:col-start-6">
+          <p className="text-fg">
+            Le développement web, c&apos;est ce que je préfère faire, en cours comme en dehors. J&apos;ai des applis et des sites qui tournent
+            alors que personne ne me les a demandés, juste parce que j&apos;avais envie de les construire.
+          </p>
           <p>
             Je suis en troisième année de BUT Informatique à l&apos;{person.school}. Le code, je l&apos;ai appris en cours, mais aussi sur
             OpenClassrooms et en me cassant les dents sur des sites WordPress et Shopify.
@@ -55,8 +60,13 @@ export default function AboutPage() {
             À l&apos;IUT, on a monté AgendSup à plusieurs, un agenda partagé pour la promo. J&apos;y ai surtout fait le design et une bonne partie du
             front, la mascotte comprise.
           </p>
+          <p>
+            Et sur mon temps libre, j&apos;ai fait GreenFrigo, une appli Android pour moins gâcher de nourriture, seul ou en coloc. On scanne ses
+            courses, l&apos;appli suit les dates et fait le bilan chaque mois.
+          </p>
           <p className="text-fg">
-            Je n&apos;ai ni commerciaux ni bureaux à payer. Vous me parlez directement, et si une idée ne me paraît pas bonne, je vous le dis.
+            Je n&apos;ai ni commerciaux ni bureaux à payer. Je travaille à distance pour tout le Pays basque et le sud des Landes, par écrit
+            ou en appel. Vous me parlez directement, et si une idée ne me paraît pas bonne, je vous le dis.
           </p>
           <div className="flex flex-col gap-3 pt-4 sm:flex-row">
             <ButtonLink href="/demarrer-un-projet" arrow>Me parler de votre projet</ButtonLink>

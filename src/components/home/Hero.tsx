@@ -3,6 +3,7 @@ import { siteConfig } from "@/config/site";
 
 const facts: [string, string][] = [
   ["Basé à", "Anglet"],
+  ["Zone", "Pays basque et sud des Landes, à distance"],
   ["En parallèle", "BUT Informatique, IUT de Bayonne"],
   ["Interlocuteur", "Moi, du premier message à la mise en ligne"],
 ];
