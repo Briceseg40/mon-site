@@ -9,7 +9,11 @@ export const faq = [
   },
   {
     q: "Ça prend combien de temps ?",
-    a: "Ça dépend de la taille du site et du rythme de nos échanges. Je vous donne une date dans le devis, et si quelque chose risque de la décaler, je vous préviens tout de suite.",
+    a: "Un site d'une seule page, je le livre en une semaine. Pour un site vitrine de trois à six pages, comptez deux à trois semaines, contre six à huit en agence. Le compteur démarre quand j'ai vos textes et vos photos.",
+  },
+  {
+    q: "Vous faites un prix pour les associations ?",
+    a: "Oui. Pour une association, je fais le site à moitié prix. J'ai commencé avec ODO40, une asso des Landes, et je trouve que ces projets méritent un beau site eux aussi.",
   },
   {
     q: "Le site m'appartient ?",

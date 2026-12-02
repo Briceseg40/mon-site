@@ -41,6 +41,7 @@ const jsonLd = {
     { "@type": "City", name: "Soorts-Hossegor" },
     { "@type": "City", name: "Capbreton" },
     { "@type": "AdministrativeArea", name: "Pays basque" },
+    { "@type": "Country", name: "France" },
   ],
   address: { "@type": "PostalAddress", addressLocality: "Anglet", postalCode: "64600", addressRegion: "Nouvelle-Aquitaine", addressCountry: "FR" },
   knowsAbout: ["Création de site internet", "Site vitrine", "Application web", "Référencement local", "Next.js", "React", "TypeScript", "PHP"],

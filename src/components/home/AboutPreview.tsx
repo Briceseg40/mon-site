@@ -31,7 +31,7 @@ export function AboutPreview() {
             <p>
               Je suis à <Link className={link} href="/creation-site-internet/anglet">Anglet</Link> et je travaille pour tout le Pays basque et le sud des Landes,
               de <Link className={link} href="/creation-site-internet/saint-jean-de-luz">Saint-Jean-de-Luz</Link> à{" "}
-              <Link className={link} href="/creation-site-internet/hossegor">Hossegor</Link>. Je ne me déplace pas, tout se fait par écrit ou en appel.
+              <Link className={link} href="/creation-site-internet/hossegor">Hossegor</Link>, et partout en France à distance. Je ne me déplace pas, tout se fait par écrit ou en appel.
             </p>
           </div>
           <div className="mt-10">

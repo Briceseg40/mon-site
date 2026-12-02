@@ -20,7 +20,7 @@ export default function AboutPage() {
     ["Basé à", siteConfig.location],
     ["Études", `${person.studies}, ${person.school}`],
     ["Projets", "Trois vrais, quatre démos"],
-    ["Zone", "Pays basque et sud des Landes, à distance"],
+    ["Zone", "Pays basque et sud des Landes, et partout en France à distance"],
   ];
   return (
     <>
@@ -66,7 +66,7 @@ export default function AboutPage() {
             courses, l&apos;appli suit les dates et fait le bilan chaque mois.
           </p>
           <p className="text-fg">
-            Je n&apos;ai ni commerciaux ni bureaux à payer. Je travaille à distance pour tout le Pays basque et le sud des Landes, par écrit
+            Je n&apos;ai ni commerciaux ni bureaux à payer. Je travaille à distance pour tout le Pays basque, le sud des Landes et partout en France, par écrit
             ou en appel. Vous me parlez directement, et si une idée ne me paraît pas bonne, je vous le dis.
           </p>
           <div className="flex flex-col gap-3 pt-4 sm:flex-row">

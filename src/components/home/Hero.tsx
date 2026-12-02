@@ -5,7 +5,7 @@ const perks = ["Un seul interlocuteur", "Fait sur mesure", "Le site est à vous"
 
 const facts: [string, string][] = [
   ["Basé à", "Anglet"],
-  ["Zone", "Pays basque et sud des Landes, à distance"],
+  ["Zone", "Pays basque et sud des Landes, et partout en France à distance"],
   ["En parallèle", "BUT Informatique, IUT de Bayonne"],
   ["Chaque site", "Dessiné sur mesure, jamais tiré d'un modèle"],
   ["Interlocuteur", "Moi, du premier message à la mise en ligne"],
